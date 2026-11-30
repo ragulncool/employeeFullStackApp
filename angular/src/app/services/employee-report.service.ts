@@ -3,10 +3,10 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class TestErrorService {
+export class EmployeeReportService {
   private readonly http = inject(HttpClient);
 
-  trigger(): Observable<never> {
-    return this.http.post<never>('/api/test/trigger-error', {});
+  generate(): Observable<never> {
+    return this.http.post<never>('/api/employees/report', {});
   }
 }

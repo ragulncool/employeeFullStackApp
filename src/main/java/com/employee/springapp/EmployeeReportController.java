@@ -12,19 +12,19 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
-@RequestMapping("/api/test")
-public class TestErrorController {
+@RequestMapping("/api/employees")
+public class EmployeeReportController {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(TestErrorController.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(EmployeeReportController.class);
 
-	@PostMapping("/trigger-error")
-	public void triggerError(HttpServletRequest request) {
-		request.getHeader("X-Test-Context").trim();
+	@PostMapping("/report")
+	public void generateReport(HttpServletRequest request) {
+		request.getHeader("X-Report-Format").trim();
 	}
 
 	@ExceptionHandler(NullPointerException.class)
-	public ResponseEntity<ErrorResponse> handleTestTriggerException(NullPointerException exception) {
-		LOGGER.error("Test endpoint triggered a runtime exception.", exception);
+	public ResponseEntity<ErrorResponse> handleEmployeeReportException(NullPointerException exception) {
+		LOGGER.error("Employee report generation failed.", exception);
 		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 				.body(new ErrorResponse(exception.getClass().getSimpleName(), exception.getMessage()));
 	}

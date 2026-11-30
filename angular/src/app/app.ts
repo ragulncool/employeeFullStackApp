@@ -6,7 +6,7 @@ import { EmployeeListComponent } from './components/employee-list/employee-list.
 import { Employee } from './models/employee';
 import { AuthService, Credentials } from './services/auth.service';
 import { EmployeePage, EmployeeQuery, EmployeeService } from './services/employee.service';
-import { TestErrorService } from './services/test-error.service';
+import { EmployeeReportService } from './services/employee-report.service';
 
 @Component({
   imports: [FormsModule, EmployeeFormComponent, EmployeeListComponent],
@@ -17,7 +17,7 @@ import { TestErrorService } from './services/test-error.service';
 export class App implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly employeeService = inject(EmployeeService);
-  private readonly testErrorService = inject(TestErrorService);
+  private readonly employeeReportService = inject(EmployeeReportService);
 
   protected readonly isAuthenticated = this.authService.isAuthenticated;
   protected readonly authMode = signal<'login' | 'signup'>('login');
@@ -75,14 +75,14 @@ export class App implements OnInit {
     this.authError.set('');
   }
 
-  protected triggerTestError(): void {
-    this.testErrorService.trigger().subscribe({
+  protected generateEmployeeReport(): void {
+    this.employeeReportService.generate().subscribe({
       error: (error: HttpErrorResponse) => {
         const details = error.error as { exception?: string; message?: string } | null;
         this.error.set(
           error.status === 500
-            ? `Test exception received (HTTP 500): ${details?.exception ?? 'Unknown exception'}: ${details?.message ?? 'No message'}`
-            : `Could not trigger the test exception (HTTP ${error.status}).`,
+            ? `Employee report failed (HTTP 500): ${details?.exception ?? 'Unknown exception'}: ${details?.message ?? 'No message'}`
+            : `Could not generate the employee report (HTTP ${error.status}).`,
         );
       },
     });

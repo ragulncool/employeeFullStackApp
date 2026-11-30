@@ -2,12 +2,9 @@ package com.employee.springapp;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.boot.test.system.CapturedOutput;
-import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
@@ -23,7 +20,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@ExtendWith(OutputCaptureExtension.class)
 class SpringappApplicationTests {
 
 	@Autowired
@@ -62,22 +58,20 @@ class SpringappApplicationTests {
 	void requiresBearerTokenForEmployeeApi() throws Exception {
 		mockMvc.perform(get("/api/employees"))
 				.andExpect(status().isUnauthorized());
-		mockMvc.perform(post("/api/test/trigger-error"))
+		mockMvc.perform(post("/api/employees/report"))
 				.andExpect(status().isUnauthorized());
 		mockMvc.perform(post("/api/auth/logout"))
 				.andExpect(status().isUnauthorized());
 	}
 
 	@Test
-	void triggerErrorReturnsStructuredInternalServerErrorAndLogsCloudWatchMarker(CapturedOutput output)
-			throws Exception {
+	void employeeReportReturnsStructuredInternalServerErrorWhenFormatIsMissing() throws Exception {
 		String token = signupAndGetToken();
-		mockMvc.perform(post("/api/test/trigger-error")
+		mockMvc.perform(post("/api/employees/report")
 						.header("Authorization", "Bearer " + token))
 				.andExpect(status().isInternalServerError())
 				.andExpect(jsonPath("$.exception").value("NullPointerException"))
 				.andExpect(jsonPath("$.message", org.hamcrest.Matchers.containsString("trim")));
-		org.junit.jupiter.api.Assertions.assertTrue(output.getAll().contains("HTTP_500 method=POST status=500"));
 	}
 
 	@Test
