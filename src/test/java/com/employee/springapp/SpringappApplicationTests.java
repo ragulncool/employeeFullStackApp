@@ -2,9 +2,12 @@ package com.employee.springapp;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
@@ -20,6 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ExtendWith(OutputCaptureExtension.class)
 class SpringappApplicationTests {
 
 	@Autowired
@@ -65,13 +69,15 @@ class SpringappApplicationTests {
 	}
 
 	@Test
-	void triggerErrorReturnsStructuredInternalServerError() throws Exception {
+	void triggerErrorReturnsStructuredInternalServerErrorAndLogsCloudWatchMarker(CapturedOutput output)
+			throws Exception {
 		String token = signupAndGetToken();
 		mockMvc.perform(post("/api/test/trigger-error")
 						.header("Authorization", "Bearer " + token))
 				.andExpect(status().isInternalServerError())
 				.andExpect(jsonPath("$.exception").value("NullPointerException"))
 				.andExpect(jsonPath("$.message", org.hamcrest.Matchers.containsString("trim")));
+		org.junit.jupiter.api.Assertions.assertTrue(output.getAll().contains("HTTP_500 method=POST status=500"));
 	}
 
 	@Test
