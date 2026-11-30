@@ -1,8 +1,8 @@
 <div class="page-shell">
   <header class="topbar">
-    <a class="brand" href="/" aria-label="PeopleDesk home">
-      <span class="brand-mark">P</span>
-      <span>PeopleDesk</span>
+    <a class="brand" href="/" aria-label="Employee manager home">
+      <span class="brand-mark">E</span>
+      <span>Employees</span>
     </a>
     @if (isAuthenticated()) {
       <div class="account-actions">
@@ -22,7 +22,7 @@
         </div>
         <div class="team-count">
           <span>{{ totalElements() }}</span>
-          <small>team members</small>
+          <small>employees</small>
         </div>
       </section>
 
@@ -58,13 +58,18 @@
           (sortChange)="changeSort($event)"
         />
       </section>
-      <footer>PEOPLEDESK <span>·</span> SPRING BOOT + ANGULAR</footer>
+      <div class="test-error-action">
+        <button class="test-error-button" type="button" (click)="triggerTestError()">
+          Trigger test exception (HTTP 500)
+        </button>
+      </div>
+      <footer>EMPLOYEE DIRECTORY</footer>
     } @else {
       <section class="auth-panel">
         <p class="eyebrow">PEOPLE OPERATIONS</p>
         <h1>{{ authMode() === 'login' ? 'Welcome back' : 'Create your account' }}</h1>
         <p class="subtitle">
-          {{ authMode() === 'login' ? 'Log in to manage your employee directory.' : 'Sign up to get started with PeopleDesk.' }}
+          {{ authMode() === 'login' ? 'Log in to manage employees.' : 'Create an account to manage employees.' }}
         </p>
 
         @if (authError()) {
@@ -102,13 +107,13 @@
         </form>
 
         <p class="auth-switch">
-          {{ authMode() === 'login' ? 'New to PeopleDesk?' : 'Already have an account?' }}
+          {{ authMode() === 'login' ? 'Need an account?' : 'Already have an account?' }}
           <button type="button" (click)="switchAuthMode()">
             {{ authMode() === 'login' ? 'Sign up' : 'Log in' }}
           </button>
         </p>
       </section>
-      <footer>PEOPLEDESK <span>·</span> SPRING BOOT + ANGULAR</footer>
+      <footer>EMPLOYEE DIRECTORY</footer>
     }
   </main>
 </div>

@@ -256,6 +256,29 @@ h1 {
   gap: 20px;
 }
 
+.test-error-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.test-error-button {
+  padding: 10px 15px;
+  border: 1px solid #e6b8b8;
+  border-radius: 9px;
+  background: #fff4f3;
+  color: #a63f42;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.test-error-button:hover {
+  border-color: #d98e90;
+  background: #ffe9e7;
+}
+
 footer {
   padding: 25px 0 5px;
   color: #a8afbd;

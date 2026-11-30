@@ -50,4 +50,11 @@ The Angular app stores the token in browser local storage and sends it as an `Au
 
 ## AWS deployment
 
-The employee UI is built into the Spring Boot JAR and served from the same origin as the API. Elastic Beanstalk runs the JAR on port 5000; its pre-deploy hook creates `/var/app/data` for the H2 database configured by `DB_FILE`. This keeps H2 data across application updates on the current instance, but it is not backed up and can be lost if the instance is replaced.
+Build the Angular UI first, then package the Spring Boot application from the repository root:
+
+```sh
+cd angular && npm ci && npm run build
+cd .. && ./mvnw clean package
+```
+
+Maven copies `angular/dist/employee-ui/browser` into the Spring Boot JAR's static resources. Elastic Beanstalk runs the JAR on port 5000; its pre-deploy hook creates `/var/app/data` for the H2 database configured by `DB_FILE`. This keeps H2 data across application updates on the current instance, but it is not backed up and can be lost if the instance is replaced.

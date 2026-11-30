@@ -58,8 +58,20 @@ class SpringappApplicationTests {
 	void requiresBearerTokenForEmployeeApi() throws Exception {
 		mockMvc.perform(get("/api/employees"))
 				.andExpect(status().isUnauthorized());
+		mockMvc.perform(post("/api/test/trigger-error"))
+				.andExpect(status().isUnauthorized());
 		mockMvc.perform(post("/api/auth/logout"))
 				.andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void triggerErrorReturnsStructuredInternalServerError() throws Exception {
+		String token = signupAndGetToken();
+		mockMvc.perform(post("/api/test/trigger-error")
+						.header("Authorization", "Bearer " + token))
+				.andExpect(status().isInternalServerError())
+				.andExpect(jsonPath("$.exception").value("NullPointerException"))
+				.andExpect(jsonPath("$.message", org.hamcrest.Matchers.containsString("trim")));
 	}
 
 	@Test
