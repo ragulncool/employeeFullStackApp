@@ -65,13 +65,22 @@ class SpringappApplicationTests {
 	}
 
 	@Test
-	void employeeReportReturnsStructuredInternalServerErrorWhenFormatIsMissing() throws Exception {
+	void employeeReportReturnsBadRequestWhenFormatIsMissing() throws Exception {
 		String token = signupAndGetToken();
 		mockMvc.perform(post("/api/employees/report")
 						.header("Authorization", "Bearer " + token))
-				.andExpect(status().isInternalServerError())
-				.andExpect(jsonPath("$.exception").value("NullPointerException"))
-				.andExpect(jsonPath("$.message", org.hamcrest.Matchers.containsString("trim")));
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.exception").value("Bad Request"))
+				.andExpect(jsonPath("$.message").value("X-Report-Format header is required."));
+	}
+
+	@Test
+	void employeeReportAcceptsProvidedFormat() throws Exception {
+		String token = signupAndGetToken();
+		mockMvc.perform(post("/api/employees/report")
+						.header("Authorization", "Bearer " + token)
+						.header("X-Report-Format", "pdf"))
+				.andExpect(status().isOk());
 	}
 
 	@Test
