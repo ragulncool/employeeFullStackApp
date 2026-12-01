@@ -19,7 +19,7 @@ public class EmployeeReportController {
 
 	@PostMapping("/report")
 	public void generateReport(HttpServletRequest request) {
-		request.getHeader("X-Report-Format").trim();
+		request.getHeader("X-Report-Format") .trim().trim();
 	}
 
 	@ExceptionHandler(NullPointerException.class)
